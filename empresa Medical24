@@ -1,0 +1,100 @@
+import json
+import os
+
+# Archivos a utilizar
+ARCHIVO_MEDICAMENTOS = "medicamentos.json"
+ARCHIVO_LABS = "laboratorios.json"
+
+
+# Función para cargar o crear archivos JSON
+def cargar_datos(nombre_archivo):
+    if os.path.exists(nombre_archivo):
+        with open(nombre_archivo, "r", encoding="utf-8") as f:
+            return json.load(f)
+    else:
+        with open(nombre_archivo, "w", encoding="utf-8") as f:
+            json.dump([], f, indent=4)
+        return []
+
+
+# Función para guardar datos
+def guardar_datos(nombre_archivo, datos):
+    with open(nombre_archivo, "w", encoding="utf-8") as f:
+        json.dump(datos, f, indent=4)
+
+
+# Agregar medicamento
+def agregar_medicamento():
+    print("\n--- Agregar Medicamento ---")
+    nombre = input("Nombre del medicamento: ")
+    tipo = input("Tipo del medicamento: ")
+    cantidad = input("Cantidad disponible: ")
+
+    meds = cargar_datos(ARCHIVO_MEDICAMENTOS)
+    meds.append({
+        "nombre": nombre,
+        "tipo": tipo,
+        "cantidad": cantidad
+    })
+
+    guardar_datos(ARCHIVO_MEDICAMENTOS, meds)
+    print("✔ Medicamento agregado con éxito.\n")
+
+
+# Agregar laboratorio
+def agregar_laboratorio():
+    print("\n--- Agregar Laboratorio ---")
+    nombre = input("Nombre del laboratorio: ")
+    ubicacion = input("Ubicación: ")
+
+    labs = cargar_datos(ARCHIVO_LABS)
+    labs.append({
+        "nombre": nombre,
+        "ubicacion": ubicacion
+    })
+
+    guardar_datos(ARCHIVO_LABS, labs)
+    print("✔ Laboratorio agregado con éxito.\n")
+
+
+# Mostrar información almacenada
+def mostrar_informacion():
+    print("\n=== Información Guardada ===")
+
+    meds = cargar_datos(ARCHIVO_MEDICAMENTOS)
+    labs = cargar_datos(ARCHIVO_LABS)
+
+    print("\nMedicamentos:")
+    print(json.dumps(meds, indent=4, ensure_ascii=False))
+
+    print("\nLaboratorios:")
+    print(json.dumps(labs, indent=4, ensure_ascii=False))
+
+    print("\n")
+
+
+# Menú principal
+def menu():
+    while True:
+        print("====== Medical24 ======")
+        print("1. Agregar medicamento")
+        print("2. Agregar laboratorio")
+        print("3. Mostrar información")
+        print("4. Salir")
+        opcion = input("Selecciona una opción: ")
+
+        if opcion == "1":
+            agregar_medicamento()
+        elif opcion == "2":
+            agregar_laboratorio()
+        elif opcion == "3":
+            mostrar_informacion()
+        elif opcion == "4":
+            print("Saliendo del programa...")
+            break
+        else:
+            print("Opción no válida, intenta nuevamente.\n")
+
+
+# Ejecutar menú
+menu()
